@@ -1,0 +1,5 @@
+interface:
+  display_name: "Signoff Plan"
+  short_description: "Write and approve plan.md for a ticket with an approved design"
+policy:
+  allow_implicit_invocation: false

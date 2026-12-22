@@ -1,0 +1,67 @@
+{
+  "name": "scratch-board",
+  "displayName": "Scratch Board",
+  "description": "Kanban board for .scratch and .signoff tickets with design and plan approval gates, and a project switcher.",
+  "version": "0.4.0",
+  "publisher": "local",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "scratchBoard.open",
+        "title": "Scratch Board: Open",
+        "icon": "$(project)"
+      },
+      {
+        "command": "scratchBoard.addFolder",
+        "title": "Scratch Board: Choose Project Folder\u2026"
+      }
+    ],
+    "configuration": {
+      "title": "Scratch Board",
+      "properties": {
+        "scratchBoard.extraRoots": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Absolute paths to additional work folders (for example .signoff or .scratch) to list as projects. Workspace folders are searched recursively automatically (for example docs/<project>/.signoff)."
+        },
+        "scratchBoard.maxScanDepth": {
+          "type": "number",
+          "default": 6,
+          "minimum": 0,
+          "maximum": 12,
+          "description": "How many folder levels below each workspace folder to search for work folders. Hidden folders, node_modules and common build folders are skipped."
+        },
+        "scratchBoard.folderNames": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            ".scratch",
+            ".signoff"
+          ],
+          "description": "Names of the work folders to look for. Folders with these names are tracked, at any depth below a workspace folder, and appear together on one board when they sit side by side. Keep .scratch for existing projects and the upstream skills."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "package": "npx --yes @vscode/vsce package --allow-missing-repository --skip-license",
+    "test": "node --test"
+  }
+}

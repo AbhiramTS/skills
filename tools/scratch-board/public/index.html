@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scratch Board</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23253c47'/%3E%3Cpath d='M4 18 10 8l4 6 2-3 4 7' fill='none' stroke='%23e8a04a' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="rail" aria-label="Efforts">
+    <div class="proj">
+      <button class="proj-btn" id="proj-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="proj-menu">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 19 10 8l4 6 2-3 4 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="8" r="1.6" fill="currentColor"/></svg>
+        <span class="proj-text"><span class="proj-name" id="proj-name">Scratch Board</span><span class="proj-sub" id="proj-sub"></span></span>
+        <svg class="chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <ul class="proj-menu" id="proj-menu" role="listbox" aria-label="Project" hidden></ul>
+    </div>
+    <nav id="efforts" class="efforts"></nav>
+    <div class="rail-foot" id="root-path"></div>
+  </aside>
+
+  <main class="main">
+    <header class="top">
+      <div class="heading">
+        <h1 id="board-title">All efforts</h1>
+        <p id="board-dest" class="dest"></p>
+      </div>
+      <div class="tools">
+        <label class="search"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <input id="q" type="search" placeholder="Search tickets  ( / )" aria-label="Search tickets" aria-keyshortcuts="/"></label>
+        <div class="chips" id="type-chips" role="group" aria-label="Filter by type"></div>
+        <label class="toggle"><input type="checkbox" id="frontier"><span>Frontier only</span></label>
+        <button class="btn" id="refresh" title="Reload from disk">Refresh</button>
+      </div>
+    </header>
+
+    <section class="board" id="board" aria-label="Ticket board"><div class="loading">Loading tickets…</div></section>
+  </main>
+
+  <aside class="drawer" id="drawer" aria-label="Ticket detail" hidden></aside>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/app.js"></script>
+</body>
+</html>

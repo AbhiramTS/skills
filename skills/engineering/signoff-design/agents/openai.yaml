@@ -1,0 +1,5 @@
+interface:
+  display_name: "Signoff Design"
+  short_description: "Write and approve the design and algorithm doc for a ticket"
+policy:
+  allow_implicit_invocation: false

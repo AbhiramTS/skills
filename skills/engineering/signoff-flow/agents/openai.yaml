@@ -1,0 +1,3 @@
+interface:
+  display_name: "Signoff Flow"
+  short_description: "Design and plan approval gates for build tickets"

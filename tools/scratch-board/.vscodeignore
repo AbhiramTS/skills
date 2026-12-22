@@ -1,0 +1,5 @@
+.vscode/**
+*.vsix
+README.md.original
+*.test.js
+node_modules/**
