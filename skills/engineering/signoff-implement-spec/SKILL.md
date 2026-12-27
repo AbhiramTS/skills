@@ -1,6 +1,6 @@
 ---
 name: signoff-implement-spec
-description: "Implement the result of /to-spec and /signoff-to-tickets in code."
+description: "Implement the result of /to-spec and /signoff-to-tickets in code. Only tickets whose design and plan are approved are built."
 disable-model-invocation: true
 argument-hint: "<spec>"
 ---

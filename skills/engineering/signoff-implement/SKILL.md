@@ -1,6 +1,6 @@
 ---
 name: signoff-implement
-description: "Implement a piece of work based on a spec or set of tickets."
+description: "Implement a piece of work based on a spec or set of tickets. Refuses a build ticket until its design and plan are approved."
 disable-model-invocation: true
 argument-hint: "<ticket or spec>"
 ---
